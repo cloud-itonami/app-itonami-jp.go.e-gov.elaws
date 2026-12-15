@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-jp-go-e-gov-elaws-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiJpGoEGovElaws",
+  "ontologySha256": "c8666c16a9208b26e1377d0829349a907026bd54673b32215b526e4530399723",
+  "ontologyMetadataSha256": "25c93e9930afacfbabc84dd17a6c23458cdb8012a6042a196b4b36f034ff72f7",
+  "sdkTreeSha256": "0ef3d4fffdcb127954bb71df372637e19b73c9f533e991ee5f4d649a5075685b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "29812232c7a4645f0326e08dd2e9992bc30c0ab31071ebfabc1784c24854dd15"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "35fb15fdccc8323b7aeea4f6923470996cdb2e651c1d9647516307e6c685612a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8948d09543994a10248f9fd7ff4a423bf955dda904dcd293a2ae892baf345adb"
+    },
+    {
+      "path": "sdk/ontology/actions/linkHoreiAmendment.ts",
+      "sha256": "a14cbbac8f002a3ecbc2def213dd200d49053baa849311ea67f81c126fed97ad"
+    },
+    {
+      "path": "sdk/ontology/actions/markHoreiRepealed.ts",
+      "sha256": "b1a5d9393eca5d57900f5a607189503048a847eef5dd43fcba171331c2052ca9"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCorpusSnapshot.ts",
+      "sha256": "75e760ff7d42085653cefebcd085c5764475bf6c4a69b285aa85d10aab912d8d"
+    },
+    {
+      "path": "sdk/ontology/actions/registerHorei.ts",
+      "sha256": "aca6defca6197e444eec0438dd9f07d5ca98a7bbcb425a98ae9895e24dbc5eb7"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyFullTextIntegrity.ts",
+      "sha256": "64030ae96ef1e3b5755bec2483ee627735aeeb3d115e867a683a6cf30b048356"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a3c076f3c5c96c410d55cab98e874f9fb1da4fbbf7e860fb9f2148078de75dde"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0044a656db1ae37f39c4d6cf953556a42b706a9660cca87daa9bbbba5dbbbc06"
+    },
+    {
+      "path": "sdk/ontology/objects/CorpusSnapshot.ts",
+      "sha256": "e984ff9a9f08509544c2058f040c19f156c998292114a9c845a05daf0d910c4a"
+    },
+    {
+      "path": "sdk/ontology/objects/Horei.ts",
+      "sha256": "bb284157be564af12f33acc06098be82b8dd305d45e994d62930104df0365c9a"
+    },
+    {
+      "path": "sdk/ontology/objects/HoreiFullText.ts",
+      "sha256": "33ca7607aa7982f1b4ec8995f9564d1ecd57ca03d77dee108ab3d4b803aa1d05"
+    },
+    {
+      "path": "sdk/ontology/objects/HoreiIndexEntry.ts",
+      "sha256": "4a25effe10d5b2b94cd7e003d32f2516a78e4af1d95c137cac001dbd10ffe571"
+    },
+    {
+      "path": "sdk/ontology/objects/HoreiRelation.ts",
+      "sha256": "faf81ed4143ff26d7eb50efb03c911d3b65323799d6fb207582d4df5c2a9b9f8"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceCatalog.ts",
+      "sha256": "311de61b6b55d90092ce898814d1efd7e7e1f3c6ea88c64317a9da064133f0bd"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
