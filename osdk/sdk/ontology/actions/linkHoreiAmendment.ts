@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace linkHoreiAmendment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confidence: {
+      displayName: 'Confidence';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +34,12 @@ export namespace linkHoreiAmendment {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,16 +59,10 @@ export namespace linkHoreiAmendment {
       nullable: false;
       type: 'string';
     };
-    relationConfidence: {
-      displayName: 'RelationConfidence';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
-    };
-    relationId: {
-      displayName: 'RelationId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     relationType: {
@@ -59,16 +71,22 @@ export namespace linkHoreiAmendment {
       nullable: false;
       type: 'string';
     };
-    sourceHoreiId: {
-      displayName: 'SourceHoreiId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceLawId: {
+      displayName: 'SourceLawId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    targetHoreiId: {
-      displayName: 'TargetHoreiId';
+    targetLawId: {
+      displayName: 'TargetLawId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +104,18 @@ export namespace linkHoreiAmendment {
   };
 
   /**
-   * Create a directed amendment edge between two Horei objects, enforcing that source and target are distinct.
+   * Create a directed amendment relation between two statutes, recording the dependency edge in the relations index.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidence: ActionParam.PrimitiveType<'double'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -99,15 +123,15 @@ export namespace linkHoreiAmendment {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly relationConfidence?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly relationId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly relationType: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceHoreiId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetHoreiId: ActionParam.PrimitiveType<'string'>;
+    readonly sourceLawId: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetLawId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace linkHoreiAmendment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a directed amendment edge between two Horei objects, enforcing that source and target are distinct.
+     * Create a directed amendment relation between two statutes, recording the dependency edge in the relations index.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: linkHoreiAmendment.Params,
@@ -132,30 +156,33 @@ export namespace linkHoreiAmendment {
 }
 
 /**
- * Create a directed amendment edge between two Horei objects, enforcing that source and target are distinct.
+ * Create a directed amendment relation between two statutes, recording the dependency edge in the relations index.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidence
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} [extractedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [relationConfidence]
- * @param {ActionParam.PrimitiveType<"string">} relationId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} relationType
- * @param {ActionParam.PrimitiveType<"string">} sourceHoreiId
- * @param {ActionParam.PrimitiveType<"string">} targetHoreiId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceLawId
+ * @param {ActionParam.PrimitiveType<"string">} [targetLawId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface linkHoreiAmendment extends ActionDefinition<linkHoreiAmendment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'linkHoreiAmendment';
-    description: 'Create a directed amendment edge between two Horei objects, enforcing that source and target are distinct.';
-    displayName: 'Link Amendment Relation';
+    description: 'Create a directed amendment relation between two statutes, recording the dependency edge in the relations index.';
+    displayName: 'Link Horei Amendment';
     modifiedEntities: {
       HoreiRelation: {
         created: true;

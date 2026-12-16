@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerHorei {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,6 +35,12 @@ export namespace registerHorei {
       nullable: true;
       type: 'timestamp';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,35 +53,29 @@ export namespace registerHorei {
       nullable: false;
       type: 'string';
     };
-    horeiId: {
-      displayName: 'HoreiId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    horeiNumber: {
-      displayName: 'HoreiNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    horeiTitle: {
-      displayName: 'HoreiTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    horeiTypeCode: {
-      displayName: 'HoreiTypeCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    horeiYear: {
-      displayName: 'HoreiYear';
+    isRepealed: {
+      displayName: 'IsRepealed';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'boolean';
+    };
+    lawId: {
+      displayName: 'LawId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    lawTypeCode: {
+      displayName: 'LawTypeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     promulgationDate: {
       displayName: 'PromulgationDate';
@@ -77,10 +83,16 @@ export namespace registerHorei {
       nullable: true;
       type: 'timestamp';
     };
-    relationId: {
-      displayName: 'RelationId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    title: {
+      displayName: 'Title';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,32 +110,36 @@ export namespace registerHorei {
   };
 
   /**
-   * Create or upsert a Horei object from e-Gov API metadata, validating the law ID format and type code.
+   * Register a new statute from the e-Gov API response into the ontology, creating the Horei record and linking it to its full text.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly enforcementDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly horeiId: ActionParam.PrimitiveType<'string'>;
+    readonly isRepealed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly horeiNumber: ActionParam.PrimitiveType<'string'>;
+    readonly lawId: ActionParam.PrimitiveType<'string'>;
 
-    readonly horeiTitle: ActionParam.PrimitiveType<'string'>;
+    readonly lawTypeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly horeiTypeCode: ActionParam.PrimitiveType<'string'>;
-
-    readonly horeiYear?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly promulgationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly relationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +149,7 @@ export namespace registerHorei {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or upsert a Horei object from e-Gov API metadata, validating the law ID format and type code.
+     * Register a new statute from the e-Gov API response into the ontology, creating the Horei record and linking it to its full text.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerHorei.Params,
@@ -148,32 +164,34 @@ export namespace registerHorei {
 }
 
 /**
- * Create or upsert a Horei object from e-Gov API metadata, validating the law ID format and type code.
+ * Register a new statute from the e-Gov API response into the ontology, creating the Horei record and linking it to its full text.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"timestamp">} [enforcementDate]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} horeiId
- * @param {ActionParam.PrimitiveType<"string">} horeiNumber
- * @param {ActionParam.PrimitiveType<"string">} horeiTitle
- * @param {ActionParam.PrimitiveType<"string">} horeiTypeCode
- * @param {ActionParam.PrimitiveType<"integer">} [horeiYear]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRepealed]
+ * @param {ActionParam.PrimitiveType<"string">} lawId
+ * @param {ActionParam.PrimitiveType<"string">} lawTypeCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [promulgationDate]
- * @param {ActionParam.PrimitiveType<"string">} [relationId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerHorei extends ActionDefinition<registerHorei.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerHorei';
-    description: 'Create or upsert a Horei object from e-Gov API metadata, validating the law ID format and type code.';
-    displayName: 'Register Law';
+    description: 'Register a new statute from the e-Gov API response into the ontology, creating the Horei record and linking it to its full text.';
+    displayName: 'Register Horei';
     modifiedEntities: {
       Horei: {
         created: true;

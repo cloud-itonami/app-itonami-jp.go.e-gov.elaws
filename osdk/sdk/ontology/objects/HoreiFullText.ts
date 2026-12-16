@@ -18,45 +18,47 @@ import type {
 
 export namespace HoreiFullText {
   export type PropertyKeys =
-    | 'annexBackend'
-    | 'byteSize'
-    | 'catalogEntryId'
+    | 'articleCount'
+    | 'byteCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'fullTextId'
     | 'governanceStatus'
-    | 'horeiId'
-    | 'retrievedAt'
+    | 'ingestedAt'
+    | 'integrityVerified'
+    | 'ontologyVerificationState'
+    | 'paragraphCount'
+    | 'repositoryAnchorId'
     | 'sha256Digest'
-    | 'storagePath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly horei: $SingleLinkAccessor<Horei>;
-    readonly sourceCatalog: $SingleLinkAccessor<SourceCatalog>;
+    readonly catalogEntries: $SingleLinkAccessor<SourceCatalog>;
+    readonly parentHorei: $SingleLinkAccessor<Horei>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnexBackend'
+     *   display name: 'ArticleCount'
      */
-    readonly annexBackend: $PropType['string'] | undefined;
+    readonly articleCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ByteSize'
+     *   display name: 'ByteCount'
      */
-    readonly byteSize: $PropType['integer'] | undefined;
+    readonly byteCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CatalogEntryId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogEntryId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +74,15 @@ export namespace HoreiFullText {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FullTextId'
+     *   display name: 'ExecutionMode'
      */
-    readonly fullTextId: $PropType['string'];
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,27 +92,39 @@ export namespace HoreiFullText {
     /**
      *   property status: active
      *
-     *   display name: 'HoreiId'
+     *   display name: 'IngestedAt'
      */
-    readonly horeiId: $PropType['string'] | undefined;
+    readonly ingestedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'IntegrityVerified'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly integrityVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ParagraphCount'
+     */
+    readonly paragraphCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Sha256Digest'
      */
     readonly sha256Digest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StoragePath'
-     */
-    readonly storagePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,17 +158,17 @@ export interface HoreiFullText extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HoreiFullText';
-  primaryKeyApiName: 'fullTextId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HoreiFullText.ObjectSet;
     props: HoreiFullText.Props;
     linksType: HoreiFullText.Links;
     strictProps: HoreiFullText.StrictProps;
-    requiredProps: 'fullTextId';
+    requiredProps: 'entityId';
     apiName: 'HoreiFullText';
-    description: 'The raw full-text payload of a law stored in the git-annex layer, referenced by SHA-256 digest and file path.';
-    displayName: 'Horei Full-Text Record';
+    description: 'The verbatim full text of a statute as returned by the e-Gov API, preserved byte-for-byte.';
+    displayName: 'Horei Full Text';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +176,37 @@ export interface HoreiFullText extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      horei: $ObjectMetadata.Link<Horei, false>;
-      sourceCatalog: $ObjectMetadata.Link<SourceCatalog, false>;
+      catalogEntries: $ObjectMetadata.Link<SourceCatalog, false>;
+      parentHorei: $ObjectMetadata.Link<Horei, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'fullTextId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnnexBackend'
+       *   display name: 'ArticleCount'
        */
-      annexBackend: $PropertyDef<'string', 'nullable', 'single'>;
+      articleCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ByteSize'
+       *   display name: 'ByteCount'
        */
-      byteSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      byteCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CatalogEntryId'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,15 +222,15 @@ export interface HoreiFullText extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FullTextId'
+       *   display name: 'ExecutionMode'
        */
-      fullTextId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,27 +240,39 @@ export interface HoreiFullText extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoreiId'
+       *   display name: 'IngestedAt'
        */
-      horeiId: $PropertyDef<'string', 'nullable', 'single'>;
+      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'IntegrityVerified'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      integrityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ParagraphCount'
+       */
+      paragraphCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Sha256Digest'
        */
       sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StoragePath'
-       */
-      storagePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +288,7 @@ export interface HoreiFullText extends $ObjectTypeDefinition {
     };
     rid: 'ri.HoreiFullText';
     status: 'ACTIVE';
-    titleProperty: 'fullTextId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +298,7 @@ export const HoreiFullText = {
   type: 'object',
   apiName: 'HoreiFullText',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'fullTextId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HoreiFullText',
