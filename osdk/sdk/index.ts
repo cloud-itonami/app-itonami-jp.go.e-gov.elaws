@@ -12,10 +12,12 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   CorpusSnapshot,
+  RepositoryAnchor,
   Horei,
   HoreiFullText,
   HoreiIndexEntry,
   HoreiRelation,
+  SekaiShushuDomain,
   SourceCatalog,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

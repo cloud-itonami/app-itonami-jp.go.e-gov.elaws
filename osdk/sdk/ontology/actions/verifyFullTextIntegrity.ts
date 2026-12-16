@@ -11,20 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyFullTextIntegrity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    annexBackend: {
-      displayName: 'AnnexBackend';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    byteSize: {
-      displayName: 'ByteSize';
+    articleCount: {
+      displayName: 'ArticleCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    catalogEntryId: {
-      displayName: 'CatalogEntryId';
+    byteCount: {
+      displayName: 'ByteCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -41,14 +41,14 @@ export namespace verifyFullTextIntegrity {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    fullTextId: {
-      displayName: 'FullTextId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,26 +59,38 @@ export namespace verifyFullTextIntegrity {
       nullable: false;
       type: 'string';
     };
-    horeiId: {
-      displayName: 'HoreiId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    retrievedAt: {
-      displayName: 'RetrievedAt';
+    ingestedAt: {
+      displayName: 'IngestedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    sha256Digest: {
-      displayName: 'Sha256Digest';
+    integrityVerified: {
+      displayName: 'IntegrityVerified';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    storagePath: {
-      displayName: 'StoragePath';
+    paragraphCount: {
+      displayName: 'ParagraphCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sha256Digest: {
+      displayName: 'Sha256Digest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,32 +110,36 @@ export namespace verifyFullTextIntegrity {
   };
 
   /**
-   * Recompute SHA-256 of the stored payload and compare against the recorded digest to detect corruption.
+   * Recompute the SHA-256 digest of a full text record and compare against the stored value to confirm custody integrity.
    */
   export interface Params {
-    readonly annexBackend?: ActionParam.PrimitiveType<'string'> | null;
+    readonly articleCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly byteSize: ActionParam.PrimitiveType<'integer'>;
+    readonly byteCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly catalogEntryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly fullTextId: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly horeiId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly retrievedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly integrityVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly paragraphCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sha256Digest: ActionParam.PrimitiveType<'string'>;
-
-    readonly storagePath: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +149,7 @@ export namespace verifyFullTextIntegrity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recompute SHA-256 of the stored payload and compare against the recorded digest to detect corruption.
+     * Recompute the SHA-256 digest of a full text record and compare against the stored value to confirm custody integrity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyFullTextIntegrity.Params,
@@ -148,32 +164,34 @@ export namespace verifyFullTextIntegrity {
 }
 
 /**
- * Recompute SHA-256 of the stored payload and compare against the recorded digest to detect corruption.
+ * Recompute the SHA-256 digest of a full text record and compare against the stored value to confirm custody integrity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [annexBackend]
- * @param {ActionParam.PrimitiveType<"integer">} byteSize
- * @param {ActionParam.PrimitiveType<"string">} [catalogEntryId]
+ * @param {ActionParam.PrimitiveType<"integer">} articleCount
+ * @param {ActionParam.PrimitiveType<"integer">} byteCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fullTextId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [horeiId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [retrievedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [integrityVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [paragraphCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sha256Digest
- * @param {ActionParam.PrimitiveType<"string">} storagePath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyFullTextIntegrity extends ActionDefinition<verifyFullTextIntegrity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyFullTextIntegrity';
-    description: 'Recompute SHA-256 of the stored payload and compare against the recorded digest to detect corruption.';
-    displayName: 'Verify Full-Text Integrity';
+    description: 'Recompute the SHA-256 digest of a full text record and compare against the stored value to confirm custody integrity.';
+    displayName: 'Verify Full Text Integrity';
     modifiedEntities: {
       HoreiFullText: {
         created: true;

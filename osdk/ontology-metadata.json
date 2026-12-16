@@ -2,8 +2,8 @@
   "actionTypes": {
     "link-horei-amendment": {
       "apiName": "link-horei-amendment",
-      "description": "Create a directed amendment edge between two Horei objects, enforcing that source and target are distinct.",
-      "displayName": "Link Amendment Relation",
+      "description": "Create a directed amendment relation between two statutes, recording the dependency edge in the relations index.",
+      "displayName": "Link Horei Amendment",
       "operations": [
         {
           "objectTypeApiName": "HoreiRelation",
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidence": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Confidence",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -100,22 +127,13 @@
             }
           }
         },
-        "relationConfidence": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RelationConfidence",
-          "required": false,
-          "typeClasses": []
-        },
-        "relationId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RelationId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "relationType": {
@@ -127,22 +145,31 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceHoreiId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceHoreiId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceLawId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceLawId",
           "required": true,
           "typeClasses": []
         },
-        "targetHoreiId": {
+        "targetLawId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetHoreiId",
-          "required": true,
+          "displayName": "TargetLawId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,8 +196,8 @@
     },
     "mark-horei-repealed": {
       "apiName": "mark-horei-repealed",
-      "description": "Set the isRepealed flag to true and record the repeal date when upstream status changes.",
-      "displayName": "Mark Law as Repealed",
+      "description": "Mark an existing statute as repealed (haishi-zumi) when the upstream API reports its status change.",
+      "displayName": "Mark Horei Repealed",
       "operations": [
         {
           "objectTypeApiName": "Horei",
@@ -178,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -203,6 +239,15 @@
           "description": "",
           "displayName": "EnforcementDate",
           "required": false,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -267,48 +312,39 @@
             }
           }
         },
-        "horeiId": {
+        "isRepealed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRepealed",
+          "required": false,
+          "typeClasses": []
+        },
+        "lawId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HoreiId",
+          "displayName": "LawId",
           "required": true,
           "typeClasses": []
         },
-        "horeiNumber": {
+        "lawTypeCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HoreiNumber",
+          "displayName": "LawTypeCode",
           "required": true,
           "typeClasses": []
         },
-        "horeiTitle": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HoreiTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "horeiTypeCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HoreiTypeCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "horeiYear": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "HoreiYear",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -321,13 +357,22 @@
           "required": false,
           "typeClasses": []
         },
-        "relationId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RelationId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -354,7 +399,7 @@
     },
     "record-corpus-snapshot": {
       "apiName": "record-corpus-snapshot",
-      "description": "Capture aggregate corpus statistics at a point in time for audit and drift detection.",
+      "description": "Capture an immutable point-in-time snapshot of the corpus, recording total law count, byte count, and locking the snapshot.",
       "displayName": "Record Corpus Snapshot",
       "operations": [
         {
@@ -363,6 +408,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capturedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CapturedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -378,6 +441,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -407,15 +479,6 @@
               }
             }
           }
-        },
-        "fullTextRetrievedCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FullTextRetrievedCount",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -452,49 +515,58 @@
             }
           }
         },
-        "snapshotId": {
+        "isLocked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsLocked",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SnapshotId",
-          "required": true,
-          "typeClasses": []
-        },
-        "snapshotTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SnapshotTimestamp",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "totalFullTextBytes": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalFullTextBytes",
-          "required": true,
-          "typeClasses": []
-        },
-        "totalHoreiCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TotalHoreiCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "totalRelationCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TotalRelationCount",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "snapshotLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SnapshotLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalByteCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalByteCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalLawCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalLawCount",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -521,8 +593,8 @@
     },
     "register-horei": {
       "apiName": "register-horei",
-      "description": "Create or upsert a Horei object from e-Gov API metadata, validating the law ID format and type code.",
-      "displayName": "Register Law",
+      "description": "Register a new statute from the e-Gov API response into the ontology, creating the Horei record and linking it to its full text.",
+      "displayName": "Register Horei",
       "operations": [
         {
           "objectTypeApiName": "Horei",
@@ -530,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -557,6 +638,15 @@
           "required": false,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -619,48 +709,39 @@
             }
           }
         },
-        "horeiId": {
+        "isRepealed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRepealed",
+          "required": false,
+          "typeClasses": []
+        },
+        "lawId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HoreiId",
+          "displayName": "LawId",
           "required": true,
           "typeClasses": []
         },
-        "horeiNumber": {
+        "lawTypeCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HoreiNumber",
+          "displayName": "LawTypeCode",
           "required": true,
           "typeClasses": []
         },
-        "horeiTitle": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HoreiTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "horeiTypeCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HoreiTypeCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "horeiYear": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "HoreiYear",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -673,13 +754,22 @@
           "required": false,
           "typeClasses": []
         },
-        "relationId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RelationId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -706,8 +796,8 @@
     },
     "verify-full-text-integrity": {
       "apiName": "verify-full-text-integrity",
-      "description": "Recompute SHA-256 of the stored payload and compare against the recorded digest to detect corruption.",
-      "displayName": "Verify Full-Text Integrity",
+      "description": "Recompute the SHA-256 digest of a full text record and compare against the stored value to confirm custody integrity.",
+      "displayName": "Verify Full Text Integrity",
       "operations": [
         {
           "objectTypeApiName": "HoreiFullText",
@@ -715,30 +805,30 @@
         }
       ],
       "parameters": {
-        "annexBackend": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AnnexBackend",
-          "required": false,
-          "typeClasses": []
-        },
-        "byteSize": {
+        "articleCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ByteSize",
+          "displayName": "ArticleCount",
           "required": true,
           "typeClasses": []
         },
-        "catalogEntryId": {
+        "byteCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ByteCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CatalogEntryId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -757,6 +847,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -786,15 +885,6 @@
               }
             }
           }
-        },
-        "fullTextId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FullTextId",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -831,21 +921,48 @@
             }
           }
         },
-        "horeiId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HoreiId",
-          "required": false,
-          "typeClasses": []
-        },
-        "retrievedAt": {
+        "ingestedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RetrievedAt",
+          "displayName": "IngestedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "integrityVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IntegrityVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "paragraphCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ParagraphCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -855,15 +972,6 @@
           },
           "description": "",
           "displayName": "Sha256Digest",
-          "required": true,
-          "typeClasses": []
-        },
-        "storagePath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StoragePath",
           "required": true,
           "typeClasses": []
         },
@@ -892,129 +1000,130 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-jp.go.e-gov.elaws under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CorpusSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [],
+      "linkTypes": [
+        {
+          "apiName": "snapshotHorei",
+          "cardinality": "MANY",
+          "displayName": "snapshotHorei",
+          "linkTypeRid": "ri.CorpusSnapshot.corpus-snapshot-covers.Horei",
+          "objectTypeApiName": "Horei",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
         "aliases": [],
         "apiName": "CorpusSnapshot",
         "datasources": [],
-        "description": "A point-in-time snapshot of the entire dataset capturing aggregate statistics and integrity state.",
+        "description": "An immutable point-in-time snapshot of the entire horei corpus, used for custody and reproducibility.",
         "displayName": "Corpus Snapshot",
         "icon": {
           "color": "#2D72D2",
@@ -1022,8 +1131,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "snapshotId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CorpusSnapshot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capturedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CapturedAt",
+            "rid": "ri.CorpusSnapshot.capturedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1048,24 +1181,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.CorpusSnapshot.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.CorpusSnapshot.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fullTextRetrievedCount": {
+          "executionMode": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "FullTextRetrievedCount",
-            "rid": "ri.CorpusSnapshot.fullTextRetrievedCount",
+            "displayName": "ExecutionMode",
+            "rid": "ri.CorpusSnapshot.executionMode",
             "status": {
               "type": "active"
             },
@@ -1084,60 +1217,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotId": {
+          "isLocked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsLocked",
+            "rid": "ri.CorpusSnapshot.isLocked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SnapshotId",
-            "rid": "ri.CorpusSnapshot.snapshotId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CorpusSnapshot.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotTimestamp": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "SnapshotTimestamp",
-            "rid": "ri.CorpusSnapshot.snapshotTimestamp",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CorpusSnapshot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalFullTextBytes": {
+          "snapshotLabel": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TotalFullTextBytes",
-            "rid": "ri.CorpusSnapshot.totalFullTextBytes",
+            "displayName": "SnapshotLabel",
+            "rid": "ri.CorpusSnapshot.snapshotLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalHoreiCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TotalHoreiCount",
-            "rid": "ri.CorpusSnapshot.totalHoreiCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalRelationCount": {
+          "totalByteCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TotalRelationCount",
-            "rid": "ri.CorpusSnapshot.totalRelationCount",
+            "displayName": "TotalByteCount",
+            "rid": "ri.CorpusSnapshot.totalByteCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalLawCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalLawCount",
+            "rid": "ri.CorpusSnapshot.totalLawCount",
             "status": {
               "type": "active"
             },
@@ -1171,14 +1316,14 @@
         },
         "rid": "ri.CorpusSnapshot",
         "status": "ACTIVE",
-        "titleProperty": "snapshotId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Horei": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1195,20 +1340,39 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "indexEntries",
-          "cardinality": "MANY",
-          "displayName": "indexEntries",
-          "linkTypeRid": "ri.Horei.horei-has-index-entry.HoreiIndexEntry",
-          "objectTypeApiName": "HoreiIndexEntry",
+          "apiName": "relationRecords",
+          "cardinality": "ONE",
+          "displayName": "relationRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HoreiRelation.horei-relation-links.Horei",
+          "objectTypeApiName": "HoreiRelation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "horeiRelation",
+          "apiName": "snapshotRecords",
           "cardinality": "ONE",
-          "displayName": "horeiRelation",
-          "foreignKeyPropertyApiName": "relationId",
-          "linkTypeRid": "ri.HoreiRelation.horei-relation-involves-horei.Horei",
-          "objectTypeApiName": "HoreiRelation",
+          "displayName": "snapshotRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CorpusSnapshot.corpus-snapshot-covers.Horei",
+          "objectTypeApiName": "CorpusSnapshot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.e-gov-horei-corpus-to-repository-anchor.Horei",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.e-gov-horei-corpus-to-canonical-parent.Horei",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1216,16 +1380,28 @@
         "aliases": [],
         "apiName": "Horei",
         "datasources": [],
-        "description": "A single Japanese law or regulation record as returned by the e-Gov Horei API, including constitutional provisions, statutes, cabinet orders, imperial decrees, ministry orders, and",
-        "displayName": "Horei (Law/Regulation)",
+        "description": "A single Japanese national law (horei) — constitution, statute, cabinet order, imperial decree, ministry order, or rule — as cataloged by the e-Gov API.",
+        "displayName": "Horei (Statute)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "horeiId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Horei.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1262,6 +1438,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Horei.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1286,60 +1474,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "horeiId": {
+          "isRepealed": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "HoreiId",
-            "rid": "ri.Horei.horeiId",
+            "displayName": "IsRepealed",
+            "rid": "ri.Horei.isRepealed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "horeiNumber": {
+          "lawId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HoreiNumber",
-            "rid": "ri.Horei.horeiNumber",
+            "displayName": "LawId",
+            "rid": "ri.Horei.lawId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "horeiTitle": {
+          "lawTypeCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HoreiTitle",
-            "rid": "ri.Horei.horeiTitle",
+            "displayName": "LawTypeCode",
+            "rid": "ri.Horei.lawTypeCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "horeiTypeCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HoreiTypeCode",
-            "rid": "ri.Horei.horeiTypeCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "horeiYear": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "HoreiYear",
-            "rid": "ri.Horei.horeiYear",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Horei.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1358,12 +1534,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relationId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelationId",
-            "rid": "ri.Horei.relationId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Horei.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "title": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Title",
+            "rid": "ri.Horei.title",
             "status": {
               "type": "active"
             },
@@ -1397,14 +1585,14 @@
         },
         "rid": "ri.Horei",
         "status": "ACTIVE",
-        "titleProperty": "horeiId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HoreiFullText": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1413,20 +1601,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "horei",
+          "apiName": "parentHorei",
           "cardinality": "ONE",
-          "displayName": "horei",
-          "foreignKeyPropertyApiName": "horeiId",
+          "displayName": "parentHorei",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.Horei.horei-has-full-text.HoreiFullText",
           "objectTypeApiName": "Horei",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceCatalog",
+          "apiName": "catalogEntries",
           "cardinality": "ONE",
-          "displayName": "sourceCatalog",
-          "foreignKeyPropertyApiName": "catalogEntryId",
-          "linkTypeRid": "ri.SourceCatalog.source-catalog-covers-horei-full-text.HoreiFullText",
+          "displayName": "catalogEntries",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SourceCatalog.source-catalog-tracks.HoreiFullText",
           "objectTypeApiName": "SourceCatalog",
           "status": "ACTIVE"
         }
@@ -1435,46 +1623,46 @@
         "aliases": [],
         "apiName": "HoreiFullText",
         "datasources": [],
-        "description": "The raw full-text payload of a law stored in the git-annex layer, referenced by SHA-256 digest and file path.",
-        "displayName": "Horei Full-Text Record",
+        "description": "The verbatim full text of a statute as returned by the e-Gov API, preserved byte-for-byte.",
+        "displayName": "Horei Full Text",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "fullTextId",
+        "primaryKey": "entityId",
         "properties": {
-          "annexBackend": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AnnexBackend",
-            "rid": "ri.HoreiFullText.annexBackend",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "byteSize": {
+          "articleCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ByteSize",
-            "rid": "ri.HoreiFullText.byteSize",
+            "displayName": "ArticleCount",
+            "rid": "ri.HoreiFullText.articleCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "catalogEntryId": {
+          "byteCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ByteCount",
+            "rid": "ri.HoreiFullText.byteCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogEntryId",
-            "rid": "ri.HoreiFullText.catalogEntryId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HoreiFullText.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1505,24 +1693,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.HoreiFullText.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.HoreiFullText.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fullTextId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FullTextId",
-            "rid": "ri.HoreiFullText.fullTextId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.HoreiFullText.executionMode",
             "status": {
               "type": "active"
             },
@@ -1541,24 +1729,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "horeiId": {
+          "ingestedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "HoreiId",
-            "rid": "ri.HoreiFullText.horeiId",
+            "displayName": "IngestedAt",
+            "rid": "ri.HoreiFullText.ingestedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retrievedAt": {
+          "integrityVerified": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "RetrievedAt",
-            "rid": "ri.HoreiFullText.retrievedAt",
+            "displayName": "IntegrityVerified",
+            "rid": "ri.HoreiFullText.integrityVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HoreiFullText.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "paragraphCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ParagraphCount",
+            "rid": "ri.HoreiFullText.paragraphCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HoreiFullText.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1571,18 +1795,6 @@
             },
             "displayName": "Sha256Digest",
             "rid": "ri.HoreiFullText.sha256Digest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "storagePath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StoragePath",
-            "rid": "ri.HoreiFullText.storagePath",
             "status": {
               "type": "active"
             },
@@ -1616,36 +1828,26 @@
         },
         "rid": "ri.HoreiFullText",
         "status": "ACTIVE",
-        "titleProperty": "fullTextId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HoreiIndexEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "horei",
-          "cardinality": "ONE",
-          "displayName": "horei",
-          "foreignKeyPropertyApiName": "horeiId",
-          "linkTypeRid": "ri.Horei.horei-has-index-entry.HoreiIndexEntry",
-          "objectTypeApiName": "Horei",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "HoreiIndexEntry",
         "datasources": [],
-        "description": "A single-line EDN record in index/laws.edn providing queryable metadata and full-text location for one law.",
+        "description": "A lightweight index record for a single statute, stored in the git-tracked index layer for fast querying without requiring full text retrieval.",
         "displayName": "Horei Index Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1653,14 +1855,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "indexEntryId",
+        "primaryKey": "entityId",
         "properties": {
-          "catalogGapCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogGapCode",
-            "rid": "ri.HoreiIndexEntry.catalogGapCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HoreiIndexEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1691,12 +1893,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "enforcementDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EnforcementDate",
+            "rid": "ri.HoreiIndexEntry.enforcementDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HoreiIndexEntry.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.HoreiIndexEntry.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fullTextPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FullTextPath",
+            "rid": "ri.HoreiIndexEntry.fullTextPath",
             "status": {
               "type": "active"
             },
@@ -1715,72 +1953,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "horeiId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HoreiId",
-            "rid": "ri.HoreiIndexEntry.horeiId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "horeiIdRef": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HoreiIdRef",
-            "rid": "ri.HoreiIndexEntry.horeiIdRef",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "indexEntryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IndexEntryId",
-            "rid": "ri.HoreiIndexEntry.indexEntryId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "indexedTitle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IndexedTitle",
-            "rid": "ri.HoreiIndexEntry.indexedTitle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "indexedTypeLabel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IndexedTypeLabel",
-            "rid": "ri.HoreiIndexEntry.indexedTypeLabel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isFullTextAvailable": {
+          "isRepealed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFullTextAvailable",
-            "rid": "ri.HoreiIndexEntry.isFullTextAvailable",
+            "displayName": "IsRepealed",
+            "rid": "ri.HoreiIndexEntry.isRepealed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lawId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LawId",
+            "rid": "ri.HoreiIndexEntry.lawId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HoreiIndexEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "promulgationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PromulgationDate",
+            "rid": "ri.HoreiIndexEntry.promulgationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HoreiIndexEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "title": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Title",
+            "rid": "ri.HoreiIndexEntry.title",
             "status": {
               "type": "active"
             },
@@ -1814,14 +2052,14 @@
         },
         "rid": "ri.HoreiIndexEntry",
         "status": "ACTIVE",
-        "titleProperty": "indexEntryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HoreiRelation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1830,10 +2068,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "involvedLaws",
+          "apiName": "relatedHorei",
           "cardinality": "MANY",
-          "displayName": "involvedLaws",
-          "linkTypeRid": "ri.HoreiRelation.horei-relation-involves-horei.Horei",
+          "displayName": "relatedHorei",
+          "linkTypeRid": "ri.HoreiRelation.horei-relation-links.Horei",
           "objectTypeApiName": "Horei",
           "status": "ACTIVE"
         }
@@ -1842,16 +2080,40 @@
         "aliases": [],
         "apiName": "HoreiRelation",
         "datasources": [],
-        "description": "A directed dependency edge between two laws, primarily amendment (kaitei) relationships extracted from the corpus.",
-        "displayName": "Horei Relation Edge",
+        "description": "A directed dependency edge between two statutes, representing amendment, delegation, or cross-reference relationships.",
+        "displayName": "Horei Relation",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "relationId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HoreiRelation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidence": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Confidence",
+            "rid": "ri.HoreiRelation.confidence",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1870,6 +2132,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.HoreiRelation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HoreiRelation.entityId",
             "status": {
               "type": "active"
             },
@@ -1912,24 +2186,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relationConfidence": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "RelationConfidence",
-            "rid": "ri.HoreiRelation.relationConfidence",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "relationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelationId",
-            "rid": "ri.HoreiRelation.relationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HoreiRelation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1948,24 +2210,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceHoreiId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceHoreiId",
-            "rid": "ri.HoreiRelation.sourceHoreiId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HoreiRelation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetHoreiId": {
+          "sourceLawId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetHoreiId",
-            "rid": "ri.HoreiRelation.targetHoreiId",
+            "displayName": "SourceLawId",
+            "rid": "ri.HoreiRelation.sourceLawId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetLawId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetLawId",
+            "rid": "ri.HoreiRelation.targetLawId",
             "status": {
               "type": "active"
             },
@@ -1999,14 +2273,14 @@
         },
         "rid": "ri.HoreiRelation",
         "status": "ACTIVE",
-        "titleProperty": "relationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SourceCatalog": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2015,10 +2289,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "catalogedFullTexts",
+          "apiName": "catalogedFullText",
           "cardinality": "MANY",
-          "displayName": "catalogedFullTexts",
-          "linkTypeRid": "ri.SourceCatalog.source-catalog-covers-horei-full-text.HoreiFullText",
+          "displayName": "catalogedFullText",
+          "linkTypeRid": "ri.SourceCatalog.source-catalog-tracks.HoreiFullText",
           "objectTypeApiName": "HoreiFullText",
           "status": "ACTIVE"
         }
@@ -2027,7 +2301,7 @@
         "aliases": [],
         "apiName": "SourceCatalog",
         "datasources": [],
-        "description": "The custody record (raw/source-catalog.edn) tracking SHA-256 and byte counts for every file in the dataset, including known upstream gaps.",
+        "description": "Custody record for a single source file in the DataLad dataset, tracking SHA-256 and byte count for integrity.",
         "displayName": "Source Catalog",
         "icon": {
           "color": "#2D72D2",
@@ -2035,14 +2309,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "catalogEntryId",
+        "primaryKey": "entityId",
         "properties": {
-          "catalogEntryId": {
+          "byteCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ByteCount",
+            "rid": "ri.SourceCatalog.byteCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogEntryId",
-            "rid": "ri.SourceCatalog.catalogEntryId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SourceCatalog.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2073,24 +2359,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.SourceCatalog.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.SourceCatalog.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fileBytes": {
+          "executionMode": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "FileBytes",
-            "rid": "ri.SourceCatalog.fileBytes",
+            "displayName": "ExecutionMode",
+            "rid": "ri.SourceCatalog.executionMode",
             "status": {
               "type": "active"
             },
@@ -2109,30 +2395,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fileSha256": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FileSha256",
-            "rid": "ri.SourceCatalog.fileSha256",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gapRecordedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GapRecordedAt",
-            "rid": "ri.SourceCatalog.gapRecordedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2145,12 +2407,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isKnownGap": {
+          "lastVerifiedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsKnownGap",
-            "rid": "ri.SourceCatalog.isKnownGap",
+            "displayName": "LastVerifiedAt",
+            "rid": "ri.SourceCatalog.lastVerifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SourceCatalog.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SourceCatalog.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sha256Digest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Sha256Digest",
+            "rid": "ri.SourceCatalog.sha256Digest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.SourceCatalog.storageBackend",
             "status": {
               "type": "active"
             },
@@ -2184,57 +2494,179 @@
         },
         "rid": "ri.SourceCatalog",
         "status": "ACTIVE",
-        "titleProperty": "catalogEntryId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "eGovHoreiCorpusGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "eGovHoreiCorpusGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.e-gov-horei-corpus-to-repository-anchor.Horei",
+          "objectTypeApiName": "Horei",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "eGovHoreiCorpusDomainItems",
+          "cardinality": "MANY",
+          "displayName": "eGovHoreiCorpusDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.e-gov-horei-corpus-to-canonical-parent.Horei",
+          "objectTypeApiName": "Horei",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiJpGoEGovElaws",
-    "description": "Ontology for preserving and querying the full-text corpus of Japanese national laws and regulations retrieved from the e-Gov Horei API v2, covering law metadata, full-text custody, and inter-law depen",
+    "description": "Ontology for preserving and querying the full-text corpus of Japanese national laws (horei) sourced from the e-Gov API v2, with custody tracking, amendment relations, and integrity verification.",
     "displayName": "e-Gov Horei Corpus Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-jp-go-e-gov-elaws-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

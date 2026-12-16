@@ -17,30 +17,39 @@ import type {
 
 export namespace SourceCatalog {
   export type PropertyKeys =
-    | 'catalogEntryId'
+    | 'byteCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'fileBytes'
     | 'filePath'
-    | 'fileSha256'
-    | 'gapRecordedAt'
     | 'governanceStatus'
-    | 'isKnownGap'
+    | 'lastVerifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sha256Digest'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogedFullTexts: HoreiFullText.ObjectSet;
+    readonly catalogedFullText: HoreiFullText.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogEntryId'
+     *   display name: 'ByteCount'
      */
-    readonly catalogEntryId: $PropType['string'];
+    readonly byteCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +65,15 @@ export namespace SourceCatalog {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FileBytes'
+     *   display name: 'ExecutionMode'
      */
-    readonly fileBytes: $PropType['integer'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +83,39 @@ export namespace SourceCatalog {
     /**
      *   property status: active
      *
-     *   display name: 'FileSha256'
-     */
-    readonly fileSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GapRecordedAt'
-     */
-    readonly gapRecordedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsKnownGap'
+     *   display name: 'LastVerifiedAt'
      */
-    readonly isKnownGap: $PropType['boolean'] | undefined;
+    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256Digest'
+     */
+    readonly sha256Digest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface SourceCatalog extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SourceCatalog';
-  primaryKeyApiName: 'catalogEntryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SourceCatalog.ObjectSet;
     props: SourceCatalog.Props;
     linksType: SourceCatalog.Links;
     strictProps: SourceCatalog.StrictProps;
-    requiredProps: 'catalogEntryId';
+    requiredProps: 'entityId';
     apiName: 'SourceCatalog';
-    description: 'The custody record (raw/source-catalog.edn) tracking SHA-256 and byte counts for every file in the dataset, including known upstream gaps.';
+    description: 'Custody record for a single source file in the DataLad dataset, tracking SHA-256 and byte count for integrity.';
     displayName: 'Source Catalog';
     icon: {
       type: 'blueprint';
@@ -146,24 +167,30 @@ export interface SourceCatalog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogedFullTexts: $ObjectMetadata.Link<HoreiFullText, true>;
+      catalogedFullText: $ObjectMetadata.Link<HoreiFullText, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'catalogEntryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogEntryId'
+       *   display name: 'ByteCount'
        */
-      catalogEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      byteCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +206,15 @@ export interface SourceCatalog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FileBytes'
+       *   display name: 'ExecutionMode'
        */
-      fileBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +224,39 @@ export interface SourceCatalog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileSha256'
-       */
-      fileSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GapRecordedAt'
-       */
-      gapRecordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsKnownGap'
+       *   display name: 'LastVerifiedAt'
        */
-      isKnownGap: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256Digest'
+       */
+      sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface SourceCatalog extends $ObjectTypeDefinition {
     };
     rid: 'ri.SourceCatalog';
     status: 'ACTIVE';
-    titleProperty: 'catalogEntryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const SourceCatalog = {
   type: 'object',
   apiName: 'SourceCatalog',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'catalogEntryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SourceCatalog',

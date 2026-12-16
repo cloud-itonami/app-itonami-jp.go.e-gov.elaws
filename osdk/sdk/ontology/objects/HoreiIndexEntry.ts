@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Horei } from './Horei.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +16,32 @@ import type {
 
 export namespace HoreiIndexEntry {
   export type PropertyKeys =
-    | 'catalogGapCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'enforcementDate'
+    | 'entityId'
     | 'executionMode'
+    | 'fullTextPath'
     | 'governanceStatus'
-    | 'horeiId'
-    | 'horeiIdRef'
-    | 'indexedTitle'
-    | 'indexedTypeLabel'
-    | 'indexEntryId'
-    | 'isFullTextAvailable'
+    | 'isRepealed'
+    | 'lawId'
+    | 'ontologyVerificationState'
+    | 'promulgationDate'
+    | 'repositoryAnchorId'
+    | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly horei: $SingleLinkAccessor<Horei>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogGapCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogGapCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +57,27 @@ export namespace HoreiIndexEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EnforcementDate'
+     */
+    readonly enforcementDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FullTextPath'
+     */
+    readonly fullTextPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +87,39 @@ export namespace HoreiIndexEntry {
     /**
      *   property status: active
      *
-     *   display name: 'HoreiId'
+     *   display name: 'IsRepealed'
      */
-    readonly horeiId: $PropType['string'] | undefined;
+    readonly isRepealed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HoreiIdRef'
+     *   display name: 'LawId'
      */
-    readonly horeiIdRef: $PropType['string'] | undefined;
+    readonly lawId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IndexedTitle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly indexedTitle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IndexedTypeLabel'
+     *   display name: 'PromulgationDate'
      */
-    readonly indexedTypeLabel: $PropType['string'] | undefined;
+    readonly promulgationDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IndexEntryId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly indexEntryId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFullTextAvailable'
+     *   display name: 'Title'
      */
-    readonly isFullTextAvailable: $PropType['boolean'] | undefined;
+    readonly title: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +153,16 @@ export interface HoreiIndexEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HoreiIndexEntry';
-  primaryKeyApiName: 'indexEntryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HoreiIndexEntry.ObjectSet;
     props: HoreiIndexEntry.Props;
     linksType: HoreiIndexEntry.Links;
     strictProps: HoreiIndexEntry.StrictProps;
-    requiredProps: 'indexEntryId';
+    requiredProps: 'entityId';
     apiName: 'HoreiIndexEntry';
-    description: 'A single-line EDN record in index/laws.edn providing queryable metadata and full-text location for one law.';
+    description: 'A lightweight index record for a single statute, stored in the git-tracked index layer for fast querying without requiring full text retrieval.';
     displayName: 'Horei Index Entry';
     icon: {
       type: 'blueprint';
@@ -153,24 +171,22 @@ export interface HoreiIndexEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      horei: $ObjectMetadata.Link<Horei, false>;
-    };
+    links: {};
     pluralDisplayName: '';
-    primaryKeyApiName: 'indexEntryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogGapCode'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogGapCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +202,27 @@ export interface HoreiIndexEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EnforcementDate'
+       */
+      enforcementDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FullTextPath'
+       */
+      fullTextPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +232,39 @@ export interface HoreiIndexEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoreiId'
+       *   display name: 'IsRepealed'
        */
-      horeiId: $PropertyDef<'string', 'nullable', 'single'>;
+      isRepealed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HoreiIdRef'
+       *   display name: 'LawId'
        */
-      horeiIdRef: $PropertyDef<'string', 'nullable', 'single'>;
+      lawId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IndexedTitle'
+       *   display name: 'OntologyVerificationState'
        */
-      indexedTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IndexedTypeLabel'
+       *   display name: 'PromulgationDate'
        */
-      indexedTypeLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      promulgationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IndexEntryId'
+       *   display name: 'RepositoryAnchorId'
        */
-      indexEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFullTextAvailable'
+       *   display name: 'Title'
        */
-      isFullTextAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      title: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +280,7 @@ export interface HoreiIndexEntry extends $ObjectTypeDefinition {
     };
     rid: 'ri.HoreiIndexEntry';
     status: 'ACTIVE';
-    titleProperty: 'indexEntryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +290,7 @@ export const HoreiIndexEntry = {
   type: 'object',
   apiName: 'HoreiIndexEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'indexEntryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HoreiIndexEntry',

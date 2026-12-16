@@ -17,24 +17,39 @@ import type {
 
 export namespace HoreiRelation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'confidence'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'extractedAt'
     | 'governanceStatus'
-    | 'relationConfidence'
-    | 'relationId'
+    | 'ontologyVerificationState'
     | 'relationType'
-    | 'sourceHoreiId'
-    | 'targetHoreiId'
+    | 'repositoryAnchorId'
+    | 'sourceLawId'
+    | 'targetLawId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly involvedLaws: Horei.ObjectSet;
+    readonly relatedHorei: Horei.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Confidence'
+     */
+    readonly confidence: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +62,12 @@ export namespace HoreiRelation {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,15 +89,9 @@ export namespace HoreiRelation {
     /**
      *   property status: active
      *
-     *   display name: 'RelationConfidence'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly relationConfidence: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RelationId'
-     */
-    readonly relationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +101,21 @@ export namespace HoreiRelation {
     /**
      *   property status: active
      *
-     *   display name: 'SourceHoreiId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceHoreiId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetHoreiId'
+     *   display name: 'SourceLawId'
      */
-    readonly targetHoreiId: $PropType['string'] | undefined;
+    readonly sourceLawId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetLawId'
+     */
+    readonly targetLawId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +149,17 @@ export interface HoreiRelation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HoreiRelation';
-  primaryKeyApiName: 'relationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HoreiRelation.ObjectSet;
     props: HoreiRelation.Props;
     linksType: HoreiRelation.Links;
     strictProps: HoreiRelation.StrictProps;
-    requiredProps: 'relationId';
+    requiredProps: 'entityId';
     apiName: 'HoreiRelation';
-    description: 'A directed dependency edge between two laws, primarily amendment (kaitei) relationships extracted from the corpus.';
-    displayName: 'Horei Relation Edge';
+    description: 'A directed dependency edge between two statutes, representing amendment, delegation, or cross-reference relationships.';
+    displayName: 'Horei Relation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +167,30 @@ export interface HoreiRelation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      involvedLaws: $ObjectMetadata.Link<Horei, true>;
+      relatedHorei: $ObjectMetadata.Link<Horei, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'relationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Confidence'
+       */
+      confidence: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +203,12 @@ export interface HoreiRelation extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +230,9 @@ export interface HoreiRelation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RelationConfidence'
+       *   display name: 'OntologyVerificationState'
        */
-      relationConfidence: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RelationId'
-       */
-      relationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +242,21 @@ export interface HoreiRelation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceHoreiId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceHoreiId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetHoreiId'
+       *   display name: 'SourceLawId'
        */
-      targetHoreiId: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceLawId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetLawId'
+       */
+      targetLawId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface HoreiRelation extends $ObjectTypeDefinition {
     };
     rid: 'ri.HoreiRelation';
     status: 'ACTIVE';
-    titleProperty: 'relationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const HoreiRelation = {
   type: 'object',
   apiName: 'HoreiRelation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'relationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HoreiRelation',

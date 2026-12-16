@@ -6,106 +6,126 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-jp.go.e-gov.elaws")
   (:iri-base "https://itonami.cloud/ns/e-gov-horei-corpus#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :e-gov-horei-corpus/Horei
     (:extends [:kotoba/Resource])
-    (:implements [:e-gov-horei-corpus/DomainGovernedArtifact])
-    (:primary-key :e-gov-horei-corpus/horeiId)
-    (:required [:e-gov-horei-corpus/horeiId :e-gov-horei-corpus/horeiTitle :e-gov-horei-corpus/horeiTypeCode :e-gov-horei-corpus/horeiNumber :e-gov-horei-corpus/horeiYear :e-gov-horei-corpus/promulgationDate :e-gov-horei-corpus/enforcementDate :e-gov-horei-corpus/relationId])
-    (:invariant "horeiId must match the pattern [0-9]{2,3}(AC|M|IO|ST|SH|K)[0-9]{10} and be unique across the corpus.")
-    (:meaning "Establishes the canonical identity of a law using its e-Gov identifier format (type-code + number + sequence)."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :e-gov-horei-corpus/entityId)
+    (:required [:e-gov-horei-corpus/entityId :e-gov-horei-corpus/lawId :e-gov-horei-corpus/title :e-gov-horei-corpus/lawTypeCode :e-gov-horei-corpus/promulgationDate :e-gov-horei-corpus/enforcementDate :e-gov-horei-corpus/isRepealed])
+    (:invariant "Each Horei must have a unique lawId that matches the e-Gov API identifier format; no two Horei records may share the same lawId.")
+    (:meaning "Identity anchor for a statute within the corpus"))
 
   (class :e-gov-horei-corpus/HoreiFullText
     (:extends [:kotoba/Resource])
-    (:implements [:e-gov-horei-corpus/DomainGovernedArtifact])
-    (:primary-key :e-gov-horei-corpus/fullTextId)
-    (:required [:e-gov-horei-corpus/fullTextId :e-gov-horei-corpus/storagePath :e-gov-horei-corpus/sha256Digest :e-gov-horei-corpus/byteSize :e-gov-horei-corpus/annexBackend :e-gov-horei-corpus/retrievedAt :e-gov-horei-corpus/horeiId :e-gov-horei-corpus/catalogEntryId])
-    (:invariant "fullTextSha256 must be a 64-character hex string and no two HoreiFullText records may share the same digest.")
-    (:meaning "Ensures that every law's full text is content-addressable via SHA-256 and stored in the git-annex layer."))
-
-  (class :e-gov-horei-corpus/HoreiIndexEntry
-    (:extends [:kotoba/Resource])
-    (:implements [:e-gov-horei-corpus/DomainGovernedArtifact])
-    (:primary-key :e-gov-horei-corpus/indexEntryId)
-    (:required [:e-gov-horei-corpus/indexEntryId :e-gov-horei-corpus/horeiIdRef :e-gov-horei-corpus/indexedTitle :e-gov-horei-corpus/indexedTypeLabel :e-gov-horei-corpus/isFullTextAvailable :e-gov-horei-corpus/catalogGapCode :e-gov-horei-corpus/horeiId])
-    (:invariant "For any set of HoreiRelation edges where relationType is 'amends', no directed cycle may exist among laws where isRepealed is false.")
-    (:meaning "Guarantees that the amendment relation graph does not contain cycles among active laws."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :e-gov-horei-corpus/entityId)
+    (:required [:e-gov-horei-corpus/entityId :e-gov-horei-corpus/sha256Digest :e-gov-horei-corpus/byteCount :e-gov-horei-corpus/articleCount :e-gov-horei-corpus/paragraphCount :e-gov-horei-corpus/ingestedAt :e-gov-horei-corpus/integrityVerified])
+    (:invariant "A HoreiFullText record's sha256Digest must match the digest recorded in its corresponding SourceCatalog entry; any mismatch invalidates the")
+    (:meaning "Custody guarantee for preserved full text"))
 
   (class :e-gov-horei-corpus/HoreiRelation
     (:extends [:kotoba/Resource])
-    (:implements [:e-gov-horei-corpus/DomainGovernedArtifact])
-    (:primary-key :e-gov-horei-corpus/relationId)
-    (:required [:e-gov-horei-corpus/relationId :e-gov-horei-corpus/sourceHoreiId :e-gov-horei-corpus/targetHoreiId :e-gov-horei-corpus/relationType :e-gov-horei-corpus/relationConfidence :e-gov-horei-corpus/extractedAt])
-    (:invariant "For each Horei, there must exist exactly one HoreiIndexEntry whose horeiIdRef matches the Horei's horeiId.")
-    (:meaning "Requires that every Horei object has a corresponding HoreiIndexEntry in index/laws.edn."))
-
-  (class :e-gov-horei-corpus/SourceCatalog
-    (:extends [:kotoba/Resource])
-    (:implements [:e-gov-horei-corpus/DomainGovernedArtifact])
-    (:primary-key :e-gov-horei-corpus/catalogEntryId)
-    (:required [:e-gov-horei-corpus/catalogEntryId :e-gov-horei-corpus/filePath :e-gov-horei-corpus/fileSha256 :e-gov-horei-corpus/fileBytes :e-gov-horei-corpus/isKnownGap :e-gov-horei-corpus/gapRecordedAt])
-    (:invariant "If isKnownGap is true on a SourceCatalog entry, the associated HoreiFullText must have isFullTextAvailable set to false on its HoreiIndexEnt")
-    (:meaning "Records upstream retrieval failures so that known gaps are not retried indefinitely."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :e-gov-horei-corpus/entityId)
+    (:required [:e-gov-horei-corpus/entityId :e-gov-horei-corpus/relationType :e-gov-horei-corpus/confidence :e-gov-horei-corpus/sourceLawId :e-gov-horei-corpus/targetLawId :e-gov-horei-corpus/extractedAt])
+    (:invariant "The directed graph of HoreiRelation edges must remain acyclic; a relation that would create a cycle must be rejected at creation time.")
+    (:meaning "Structural constraint on amendment dependencies"))
 
   (class :e-gov-horei-corpus/CorpusSnapshot
     (:extends [:kotoba/Resource])
-    (:implements [:e-gov-horei-corpus/DomainGovernedArtifact])
-    (:primary-key :e-gov-horei-corpus/snapshotId)
-    (:required [:e-gov-horei-corpus/snapshotId :e-gov-horei-corpus/totalHoreiCount :e-gov-horei-corpus/fullTextRetrievedCount :e-gov-horei-corpus/totalFullTextBytes :e-gov-horei-corpus/totalRelationCount :e-gov-horei-corpus/snapshotTimestamp])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :e-gov-horei-corpus/entityId)
+    (:required [:e-gov-horei-corpus/entityId :e-gov-horei-corpus/snapshotLabel :e-gov-horei-corpus/totalLawCount :e-gov-horei-corpus/totalByteCount :e-gov-horei-corpus/capturedAt :e-gov-horei-corpus/isLocked])
+    (:invariant "Once a CorpusSnapshot has isLocked set to true, no further Horei records may be linked to it and its aggregate counts must not change.")
+    (:meaning "Immutability guarantee for corpus snapshots"))
+
+  (class :e-gov-horei-corpus/SourceCatalog
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :e-gov-horei-corpus/entityId)
+    (:required [:e-gov-horei-corpus/entityId :e-gov-horei-corpus/filePath :e-gov-horei-corpus/sha256Digest :e-gov-horei-corpus/byteCount :e-gov-horei-corpus/storageBackend :e-gov-horei-corpus/lastVerifiedAt])
+    (:invariant "Every HoreiIndexEntry's fullTextSha256 must match the sha256Digest of the corresponding HoreiFullText; divergence indicates a stale index re")
+    (:meaning "Consistency between index entries and full text records"))
+
+  (class :e-gov-horei-corpus/HoreiIndexEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :e-gov-horei-corpus/entityId)
+    (:required [:e-gov-horei-corpus/entityId :e-gov-horei-corpus/lawId :e-gov-horei-corpus/title :e-gov-horei-corpus/promulgationDate :e-gov-horei-corpus/enforcementDate :e-gov-horei-corpus/isRepealed :e-gov-horei-corpus/fullTextPath])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A point-in-time snapshot of the entire dataset capturing aggregate statistics and integrity state."))
+    (:meaning "A lightweight index record for a single statute, stored in the git-tracked index layer for fast querying without requiring full text retrieval."))
 
   (relation :e-gov-horei-corpus/horeiHasFullText
     (:from :e-gov-horei-corpus/Horei)
     (:to :e-gov-horei-corpus/HoreiFullText)
-    (:foreign-key :e-gov-horei-corpus/horeiId))
+    (:foreign-key :e-gov-horei-corpus/entityId))
 
-  (relation :e-gov-horei-corpus/horeiHasIndexEntry
-    (:from :e-gov-horei-corpus/Horei)
-    (:to :e-gov-horei-corpus/HoreiIndexEntry)
-    (:foreign-key :e-gov-horei-corpus/horeiId))
-
-  (relation :e-gov-horei-corpus/horeiRelationInvolvesHorei
+  (relation :e-gov-horei-corpus/horeiRelationLinks
     (:from :e-gov-horei-corpus/HoreiRelation)
     (:to :e-gov-horei-corpus/Horei)
-    (:foreign-key :e-gov-horei-corpus/relationId))
+    (:foreign-key :e-gov-horei-corpus/entityId))
 
-  (relation :e-gov-horei-corpus/sourceCatalogCoversHoreiFullText
+  (relation :e-gov-horei-corpus/corpusSnapshotCovers
+    (:from :e-gov-horei-corpus/CorpusSnapshot)
+    (:to :e-gov-horei-corpus/Horei)
+    (:foreign-key :e-gov-horei-corpus/entityId))
+
+  (relation :e-gov-horei-corpus/sourceCatalogTracks
     (:from :e-gov-horei-corpus/SourceCatalog)
     (:to :e-gov-horei-corpus/HoreiFullText)
-    (:foreign-key :e-gov-horei-corpus/catalogEntryId))
+    (:foreign-key :e-gov-horei-corpus/entityId))
+
+  (cross-relation :e-gov-horei-corpus/eGovHoreiCorpusToRepositoryAnchor
+    (:from :e-gov-horei-corpus/Horei)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :e-gov-horei-corpus/repositoryAnchorId))
+
+  (cross-relation :e-gov-horei-corpus/eGovHoreiCorpusToCanonicalParent
+    (:from :e-gov-horei-corpus/Horei)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :e-gov-horei-corpus/canonicalTargetId))
 
   (action :e-gov-horei-corpus/register-horei
     (:target :e-gov-horei-corpus/Horei)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create or upsert a Horei object from e-Gov API metadata, validating the law ID format and type code."))
+    (:meaning "Register a new statute from the e-Gov API response into the ontology, creating the Horei record and linking it to its full text."))
 
   (action :e-gov-horei-corpus/mark-horei-repealed
     (:target :e-gov-horei-corpus/Horei)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Set the isRepealed flag to true and record the repeal date when upstream status changes."))
+    (:meaning "Mark an existing statute as repealed (haishi-zumi) when the upstream API reports its status change."))
 
   (action :e-gov-horei-corpus/link-horei-amendment
     (:target :e-gov-horei-corpus/HoreiRelation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a directed amendment edge between two Horei objects, enforcing that source and target are distinct."))
-
-  (action :e-gov-horei-corpus/verify-full-text-integrity
-    (:target :e-gov-horei-corpus/HoreiFullText)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Recompute SHA-256 of the stored payload and compare against the recorded digest to detect corruption."))
+    (:meaning "Create a directed amendment relation between two statutes, recording the dependency edge in the relations index."))
 
   (action :e-gov-horei-corpus/record-corpus-snapshot
     (:target :e-gov-horei-corpus/CorpusSnapshot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Capture aggregate corpus statistics at a point in time for audit and drift detection."))
+    (:meaning "Capture an immutable point-in-time snapshot of the corpus, recording total law count, byte count, and locking the snapshot."))
+
+  (action :e-gov-horei-corpus/verify-full-text-integrity
+    (:target :e-gov-horei-corpus/HoreiFullText)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recompute the SHA-256 digest of a full text record and compare against the stored value to confirm custody integrity."))
 
 )

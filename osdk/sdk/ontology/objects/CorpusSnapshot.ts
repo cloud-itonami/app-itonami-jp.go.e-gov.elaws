@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { Horei } from './Horei.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,22 +17,39 @@ import type {
 
 export namespace CorpusSnapshot {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capturedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'fullTextRetrievedCount'
     | 'governanceStatus'
-    | 'snapshotId'
-    | 'snapshotTimestamp'
-    | 'totalFullTextBytes'
-    | 'totalHoreiCount'
-    | 'totalRelationCount'
+    | 'isLocked'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'snapshotLabel'
+    | 'totalByteCount'
+    | 'totalLawCount'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly snapshotHorei: Horei.ObjectSet;
+  }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapturedAt'
+     */
+    readonly capturedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -47,15 +65,15 @@ export namespace CorpusSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FullTextRetrievedCount'
+     *   display name: 'ExecutionMode'
      */
-    readonly fullTextRetrievedCount: $PropType['integer'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,33 +83,39 @@ export namespace CorpusSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotId'
+     *   display name: 'IsLocked'
      */
-    readonly snapshotId: $PropType['string'];
+    readonly isLocked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly snapshotTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalFullTextBytes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalFullTextBytes: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalHoreiCount'
+     *   display name: 'SnapshotLabel'
      */
-    readonly totalHoreiCount: $PropType['integer'] | undefined;
+    readonly snapshotLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalRelationCount'
+     *   display name: 'TotalByteCount'
      */
-    readonly totalRelationCount: $PropType['integer'] | undefined;
+    readonly totalByteCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalLawCount'
+     */
+    readonly totalLawCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -125,16 +149,16 @@ export interface CorpusSnapshot extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CorpusSnapshot';
-  primaryKeyApiName: 'snapshotId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CorpusSnapshot.ObjectSet;
     props: CorpusSnapshot.Props;
     linksType: CorpusSnapshot.Links;
     strictProps: CorpusSnapshot.StrictProps;
-    requiredProps: 'snapshotId';
+    requiredProps: 'entityId';
     apiName: 'CorpusSnapshot';
-    description: 'A point-in-time snapshot of the entire dataset capturing aggregate statistics and integrity state.';
+    description: 'An immutable point-in-time snapshot of the entire horei corpus, used for custody and reproducibility.';
     displayName: 'Corpus Snapshot';
     icon: {
       type: 'blueprint';
@@ -143,16 +167,30 @@ export interface CorpusSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      snapshotHorei: $ObjectMetadata.Link<Horei, true>;
+    };
     pluralDisplayName: '';
-    primaryKeyApiName: 'snapshotId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapturedAt'
+       */
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -168,15 +206,15 @@ export interface CorpusSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FullTextRetrievedCount'
+       *   display name: 'ExecutionMode'
        */
-      fullTextRetrievedCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,33 +224,39 @@ export interface CorpusSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotId'
+       *   display name: 'IsLocked'
        */
-      snapshotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      snapshotTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalFullTextBytes'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalFullTextBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalHoreiCount'
+       *   display name: 'SnapshotLabel'
        */
-      totalHoreiCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      snapshotLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalRelationCount'
+       *   display name: 'TotalByteCount'
        */
-      totalRelationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      totalByteCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalLawCount'
+       */
+      totalLawCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,7 +272,7 @@ export interface CorpusSnapshot extends $ObjectTypeDefinition {
     };
     rid: 'ri.CorpusSnapshot';
     status: 'ACTIVE';
-    titleProperty: 'snapshotId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -238,7 +282,7 @@ export const CorpusSnapshot = {
   type: 'object',
   apiName: 'CorpusSnapshot',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'snapshotId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CorpusSnapshot',

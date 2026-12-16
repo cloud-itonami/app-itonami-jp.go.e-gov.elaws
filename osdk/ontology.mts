@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,76 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-jp.go.e-gov.elaws under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objHorei = defineObject({
   apiName: "Horei",
-  displayName: "Horei (Law/Regulation)",
-  pluralDisplayName: "Horei (Law/Regulation)s",
-  description: "A single Japanese law or regulation record as returned by the e-Gov Horei API, including constitutional provisions, statutes, cabinet orders, imperial decrees, ministry orders, and",
-  primaryKeyPropertyApiName: "horeiId",
-  titlePropertyApiName: "horeiId",
+  displayName: "Horei (Statute)",
+  pluralDisplayName: "Horei (Statute)s",
+  description: "A single Japanese national law (horei) — constitution, statute, cabinet order, imperial decree, ministry order, or rule — as cataloged by the e-Gov API.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    horeiId: str(),
-    horeiTitle: str(),
-    horeiTypeCode: str(),
-    horeiNumber: str(),
-    horeiYear: int(),
+    entityId: str(),
+    lawId: str(),
+    title: str(),
+    lawTypeCode: str(),
     promulgationDate: ts(),
     enforcementDate: ts(),
-    relationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isRepealed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,50 +154,27 @@ export const objHorei = defineObject({
 
 export const objHoreiFullText = defineObject({
   apiName: "HoreiFullText",
-  displayName: "Horei Full-Text Record",
-  pluralDisplayName: "Horei Full-Text Records",
-  description: "The raw full-text payload of a law stored in the git-annex layer, referenced by SHA-256 digest and file path.",
-  primaryKeyPropertyApiName: "fullTextId",
-  titlePropertyApiName: "fullTextId",
+  displayName: "Horei Full Text",
+  pluralDisplayName: "Horei Full Texts",
+  description: "The verbatim full text of a statute as returned by the e-Gov API, preserved byte-for-byte.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    fullTextId: str(),
-    storagePath: str(),
+    entityId: str(),
     sha256Digest: str(),
-    byteSize: int(),
-    annexBackend: str(),
-    retrievedAt: ts(),
-    horeiId: str(),
-    catalogEntryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objHoreiIndexEntry = defineObject({
-  apiName: "HoreiIndexEntry",
-  displayName: "Horei Index Entry",
-  pluralDisplayName: "Horei Index Entrys",
-  description: "A single-line EDN record in index/laws.edn providing queryable metadata and full-text location for one law.",
-  primaryKeyPropertyApiName: "indexEntryId",
-  titlePropertyApiName: "indexEntryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    indexEntryId: str(),
-    horeiIdRef: str(),
-    indexedTitle: str(),
-    indexedTypeLabel: str(),
-    isFullTextAvailable: bool(),
-    catalogGapCode: str(),
-    horeiId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    byteCount: int(),
+    articleCount: int(),
+    paragraphCount: int(),
+    ingestedAt: ts(),
+    integrityVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -159,47 +182,26 @@ export const objHoreiIndexEntry = defineObject({
 
 export const objHoreiRelation = defineObject({
   apiName: "HoreiRelation",
-  displayName: "Horei Relation Edge",
-  pluralDisplayName: "Horei Relation Edges",
-  description: "A directed dependency edge between two laws, primarily amendment (kaitei) relationships extracted from the corpus.",
-  primaryKeyPropertyApiName: "relationId",
-  titlePropertyApiName: "relationId",
+  displayName: "Horei Relation",
+  pluralDisplayName: "Horei Relations",
+  description: "A directed dependency edge between two statutes, representing amendment, delegation, or cross-reference relationships.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    relationId: str(),
-    sourceHoreiId: str(),
-    targetHoreiId: str(),
+    entityId: str(),
     relationType: str(),
-    relationConfidence: dbl(),
+    confidence: dbl(),
+    sourceLawId: str(),
+    targetLawId: str(),
     extractedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSourceCatalog = defineObject({
-  apiName: "SourceCatalog",
-  displayName: "Source Catalog",
-  pluralDisplayName: "Source Catalogs",
-  description: "The custody record (raw/source-catalog.edn) tracking SHA-256 and byte counts for every file in the dataset, including known upstream gaps.",
-  primaryKeyPropertyApiName: "catalogEntryId",
-  titlePropertyApiName: "catalogEntryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    catalogEntryId: str(),
-    filePath: str(),
-    fileSha256: str(),
-    fileBytes: int(),
-    isKnownGap: bool(),
-    gapRecordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -209,21 +211,79 @@ export const objCorpusSnapshot = defineObject({
   apiName: "CorpusSnapshot",
   displayName: "Corpus Snapshot",
   pluralDisplayName: "Corpus Snapshots",
-  description: "A point-in-time snapshot of the entire dataset capturing aggregate statistics and integrity state.",
-  primaryKeyPropertyApiName: "snapshotId",
-  titlePropertyApiName: "snapshotId",
+  description: "An immutable point-in-time snapshot of the entire horei corpus, used for custody and reproducibility.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    snapshotId: str(),
-    totalHoreiCount: int(),
-    fullTextRetrievedCount: int(),
-    totalFullTextBytes: int(),
-    totalRelationCount: int(),
-    snapshotTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    snapshotLabel: str(),
+    totalLawCount: int(),
+    totalByteCount: int(),
+    capturedAt: ts(),
+    isLocked: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSourceCatalog = defineObject({
+  apiName: "SourceCatalog",
+  displayName: "Source Catalog",
+  pluralDisplayName: "Source Catalogs",
+  description: "Custody record for a single source file in the DataLad dataset, tracking SHA-256 and byte count for integrity.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    filePath: str(),
+    sha256Digest: str(),
+    byteCount: int(),
+    storageBackend: str(),
+    lastVerifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objHoreiIndexEntry = defineObject({
+  apiName: "HoreiIndexEntry",
+  displayName: "Horei Index Entry",
+  pluralDisplayName: "Horei Index Entrys",
+  description: "A lightweight index record for a single statute, stored in the git-tracked index layer for fast querying without requiring full text retrieval.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    lawId: str(),
+    title: str(),
+    promulgationDate: ts(),
+    enforcementDate: ts(),
+    isRepealed: bool(),
+    fullTextPath: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -243,95 +303,141 @@ export const linkHoreiHasFullText = defineLink({
   toMany: {
     object: objHoreiFullText,
     metadata: {
-      apiName: "horei",
-      displayName: "horei",
-      pluralDisplayName: "horei",
+      apiName: "parentHorei",
+      displayName: "parentHorei",
+      pluralDisplayName: "parentHorei",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "horeiId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkHoreiHasIndexEntry = defineLink({
-  apiName: "horeiHasIndexEntry",
-  one: {
-    object: objHorei,
-    metadata: {
-      apiName: "indexEntries",
-      displayName: "indexEntries",
-      pluralDisplayName: "indexEntries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objHoreiIndexEntry,
-    metadata: {
-      apiName: "horei",
-      displayName: "horei",
-      pluralDisplayName: "horei",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "horeiId",
-});
-
-export const linkHoreiRelationInvolvesHorei = defineLink({
-  apiName: "horeiRelationInvolvesHorei",
+export const linkHoreiRelationLinks = defineLink({
+  apiName: "horeiRelationLinks",
   one: {
     object: objHoreiRelation,
     metadata: {
-      apiName: "involvedLaws",
-      displayName: "involvedLaws",
-      pluralDisplayName: "involvedLaws",
+      apiName: "relatedHorei",
+      displayName: "relatedHorei",
+      pluralDisplayName: "relatedHorei",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objHorei,
     metadata: {
-      apiName: "horeiRelation",
-      displayName: "horeiRelation",
-      pluralDisplayName: "horeiRelation",
+      apiName: "relationRecords",
+      displayName: "relationRecords",
+      pluralDisplayName: "relationRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "relationId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSourceCatalogCoversHoreiFullText = defineLink({
-  apiName: "sourceCatalogCoversHoreiFullText",
+export const linkCorpusSnapshotCovers = defineLink({
+  apiName: "corpusSnapshotCovers",
+  one: {
+    object: objCorpusSnapshot,
+    metadata: {
+      apiName: "snapshotHorei",
+      displayName: "snapshotHorei",
+      pluralDisplayName: "snapshotHorei",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHorei,
+    metadata: {
+      apiName: "snapshotRecords",
+      displayName: "snapshotRecords",
+      pluralDisplayName: "snapshotRecords",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSourceCatalogTracks = defineLink({
+  apiName: "sourceCatalogTracks",
   one: {
     object: objSourceCatalog,
     metadata: {
-      apiName: "catalogedFullTexts",
-      displayName: "catalogedFullTexts",
-      pluralDisplayName: "catalogedFullTexts",
+      apiName: "catalogedFullText",
+      displayName: "catalogedFullText",
+      pluralDisplayName: "catalogedFullText",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objHoreiFullText,
     metadata: {
-      apiName: "sourceCatalog",
-      displayName: "sourceCatalog",
-      pluralDisplayName: "sourceCatalog",
+      apiName: "catalogEntries",
+      displayName: "catalogEntries",
+      pluralDisplayName: "catalogEntries",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "catalogEntryId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "eGovHoreiCorpusToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "eGovHoreiCorpusGovernedRecords",
+      displayName: "eGovHoreiCorpusGovernedRecords",
+      pluralDisplayName: "eGovHoreiCorpusGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHorei,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "eGovHoreiCorpusToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "eGovHoreiCorpusDomainItems",
+      displayName: "eGovHoreiCorpusDomainItems",
+      pluralDisplayName: "eGovHoreiCorpusDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHorei,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterHorei = defineCreateObjectAction({
   objectType: objHorei,
   apiName: "register-horei",
-  displayName: "Register Law",
-  description: "Create or upsert a Horei object from e-Gov API metadata, validating the law ID format and type code.",
+  displayName: "Register Horei",
+  description: "Register a new statute from the e-Gov API response into the ontology, creating the Horei record and linking it to its full text.",
   status: "active",
   parameterConfiguration: {
-    horeiId: reqStr(),
-    horeiTitle: reqStr(),
-    horeiTypeCode: reqStr(),
-    horeiNumber: reqStr(),
+    entityId: reqStr(),
+    lawId: reqStr(),
+    title: reqStr(),
+    lawTypeCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -343,14 +449,14 @@ export const actionRegisterHorei = defineCreateObjectAction({
 export const actionMarkHoreiRepealed = defineCreateObjectAction({
   objectType: objHorei,
   apiName: "mark-horei-repealed",
-  displayName: "Mark Law as Repealed",
-  description: "Set the isRepealed flag to true and record the repeal date when upstream status changes.",
+  displayName: "Mark Horei Repealed",
+  description: "Mark an existing statute as repealed (haishi-zumi) when the upstream API reports its status change.",
   status: "active",
   parameterConfiguration: {
-    horeiId: reqStr(),
-    horeiTitle: reqStr(),
-    horeiTypeCode: reqStr(),
-    horeiNumber: reqStr(),
+    entityId: reqStr(),
+    lawId: reqStr(),
+    title: reqStr(),
+    lawTypeCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,33 +468,14 @@ export const actionMarkHoreiRepealed = defineCreateObjectAction({
 export const actionLinkHoreiAmendment = defineCreateObjectAction({
   objectType: objHoreiRelation,
   apiName: "link-horei-amendment",
-  displayName: "Link Amendment Relation",
-  description: "Create a directed amendment edge between two Horei objects, enforcing that source and target are distinct.",
+  displayName: "Link Horei Amendment",
+  description: "Create a directed amendment relation between two statutes, recording the dependency edge in the relations index.",
   status: "active",
   parameterConfiguration: {
-    relationId: reqStr(),
-    sourceHoreiId: reqStr(),
-    targetHoreiId: reqStr(),
+    entityId: reqStr(),
     relationType: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyFullTextIntegrity = defineCreateObjectAction({
-  objectType: objHoreiFullText,
-  apiName: "verify-full-text-integrity",
-  displayName: "Verify Full-Text Integrity",
-  description: "Recompute SHA-256 of the stored payload and compare against the recorded digest to detect corruption.",
-  status: "active",
-  parameterConfiguration: {
-    fullTextId: reqStr(),
-    storagePath: reqStr(),
-    sha256Digest: reqStr(),
-    byteSize: reqInt(),
+    confidence: reqDbl(),
+    sourceLawId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,13 +488,32 @@ export const actionRecordCorpusSnapshot = defineCreateObjectAction({
   objectType: objCorpusSnapshot,
   apiName: "record-corpus-snapshot",
   displayName: "Record Corpus Snapshot",
-  description: "Capture aggregate corpus statistics at a point in time for audit and drift detection.",
+  description: "Capture an immutable point-in-time snapshot of the corpus, recording total law count, byte count, and locking the snapshot.",
   status: "active",
   parameterConfiguration: {
-    snapshotId: reqStr(),
-    totalHoreiCount: reqInt(),
-    fullTextRetrievedCount: reqInt(),
-    totalFullTextBytes: reqInt(),
+    entityId: reqStr(),
+    snapshotLabel: reqStr(),
+    totalLawCount: reqInt(),
+    totalByteCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyFullTextIntegrity = defineCreateObjectAction({
+  objectType: objHoreiFullText,
+  apiName: "verify-full-text-integrity",
+  displayName: "Verify Full Text Integrity",
+  description: "Recompute the SHA-256 digest of a full text record and compare against the stored value to confirm custody integrity.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sha256Digest: reqStr(),
+    byteCount: reqInt(),
+    articleCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
